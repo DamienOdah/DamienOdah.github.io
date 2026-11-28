@@ -9,6 +9,21 @@ if (menuButton && navigation) {
     navigation.classList.toggle("open", !isOpen);
   });
 
+  const closeMenu = () => {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Ouvrir le menu");
+    navigation.classList.remove("open");
+  };
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navigation.classList.contains("open")) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+
+  window.matchMedia("(min-width: 769px)").addEventListener("change", closeMenu);
+
   navigation.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
       menuButton.setAttribute("aria-expanded", "false");
@@ -50,7 +65,13 @@ if ("IntersectionObserver" in window) {
     if (!visible) return;
 
     navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+      const isActive = link.getAttribute("href") === `#${visible.target.id}`;
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   }, { rootMargin: "-25% 0px -55%", threshold: [0.05, 0.25, 0.5] });
 
