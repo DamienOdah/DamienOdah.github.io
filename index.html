@@ -3,26 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-  <title>Damien Odah — Génie mécatronique</title>
-  <meta name="description" content="Portfolio de Damien Côme Odayefumi Odah, élève-ingénieur en génie mécatronique à l'ENSA Kénitra : projets, parcours, compétences et contact.">
+  <title>Damien Odah — Génie Mécatronique &amp; Systèmes</title>
+  <meta name="description" content="Portfolio de Damien Côme Odayefumi Odah, élève-ingénieur en génie mécatronique à l'ENSA Kénitra : projets, dépôts GitHub, parcours, compétences et contact.">
   <meta name="author" content="Damien Côme Odayefumi Odah">
-  <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0a0f1c">
   <link rel="canonical" href="https://damienodah.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231775a8'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%23fff'%3EDO%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%230a0f1c'%3EDO%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://damienodah.github.io/">
-  <meta property="og:title" content="Damien Odah — Génie mécatronique">
-  <meta property="og:description" content="Portfolio de Damien Côme Odayefumi Odah, élève-ingénieur en génie mécatronique.">
-  <meta property="og:image" content="https://damienodah.github.io/IMG-20260414-WA0024.jpg">
+  <meta property="og:title" content="Damien Odah — Génie Mécatronique &amp; Systèmes">
+  <meta property="og:description" content="Portfolio de Damien Côme Odayefumi Odah, élève-ingénieur en génie mécatronique à l'ENSA Kénitra.">
+  <meta property="og:image" content="https://damienodah.github.io/assets/images/profil.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Damien Odah — Génie mécatronique">
+  <meta name="twitter:title" content="Damien Odah — Génie Mécatronique">
   <meta name="twitter:description" content="Portfolio de Damien Côme Odayefumi Odah, élève-ingénieur en génie mécatronique.">
-  <meta name="twitter:image" content="https://damienodah.github.io/IMG-20260414-WA0024.jpg">
+  <meta name="twitter:image" content="https://damienodah.github.io/assets/images/profil.jpg">
 
   <script type="application/ld+json">
   {
@@ -30,8 +39,12 @@
     "@type": "Person",
     "name": "Damien Côme Odayefumi Odah",
     "url": "https://damienodah.github.io/",
-    "image": "https://damienodah.github.io/IMG-20260414-WA0024.jpg",
+    "image": "https://damienodah.github.io/assets/images/profil.jpg",
     "jobTitle": "Élève-ingénieur en génie mécatronique",
+    "affiliation": {
+      "@type": "EducationalOrganization",
+      "name": "ENSA Kénitra"
+    },
     "email": "mailto:damienodah0@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Kénitra", "addressCountry": "MA" },
     "sameAs": [
@@ -43,152 +56,270 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
     <div class="container nav-shell">
-      <a class="brand" href="#accueil" aria-label="Retour à l'accueil">DO<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="brand" href="index.html" aria-label="Damien Odah, accueil">DO<span>.</span></a>
+
       <nav class="main-nav" id="navigation" aria-label="Navigation principale">
         <a href="#apropos">À propos</a>
-        <a href="#projets">Projets</a>
+        <a href="projets.html">Projets</a>
+        <a href="#github">GitHub</a>
         <a href="#parcours">Parcours</a>
         <a href="#competences">Compétences</a>
-        <a href="#certifications">Certifications</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Activer le thème clair" aria-pressed="false" title="Changer de thème">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="contenu">
+    <!-- SECTION HERO BENTO -->
     <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="container hero-layout">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-bento">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Portfolio · Kénitra, Maroc</p>
-          <h1 id="hero-title">Damien Côme<br><span>Odayefumi Odah</span></h1>
-          <p class="hero-role">Élève-ingénieur en 1ère année de génie mécatronique</p>
-          <p class="hero-school">ENSA Kénitra · Maroc</p>
-          <p class="hero-lead">À la croisée de la mécanique, de l’électronique et de l’informatique, j’aime comprendre, modéliser et tester des systèmes.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Me contacter</a>
-            <a class="button button-secondary" href="docs/CV_Damien_Odah.pdf" download="CV_Damien_Odah.pdf">Télécharger le CV</a>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>ENSA Kénitra · Stage visé Août 2027</span>
           </div>
-          <ul class="hero-links" aria-label="Mes profils">
+          <h1 id="hero-title">Damien Côme <span class="gradient-text">Odayefumi Odah.</span></h1>
+          <p class="hero-role">Élève-ingénieur en 1<sup>re</sup> année de génie mécatronique</p>
+          <p class="hero-lead">À la croisée de la mécanique, de l’électronique et de l’informatique, je conçois, modélise et teste des systèmes techniques du calcul théorique au prototype.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="projets.html">Explorer les projets <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="assets/docs/CV_Damien_Odah.pdf" download="CV_Damien_Odah.pdf">Télécharger le CV <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <ul class="hero-links" aria-label="Liens rapides">
+            <li><a href="https://github.com/DamienOdah" target="_blank" rel="noopener noreferrer">GitHub · @DamienOdah ↗</a></li>
             <li><a href="https://www.linkedin.com/in/odayefumi-c%C3%B4me-damien-odah-924a4a333" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-            <li><a href="https://github.com/DamienOdah" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
             <li><a href="mailto:damienodah0@gmail.com">damienodah0@gmail.com</a></li>
           </ul>
         </div>
-        <div class="portrait-panel reveal">
+
+        <aside class="hero-panel reveal" aria-label="Fiche profil ingénieur">
           <div class="portrait-frame">
-            <img src="IMG-20260414-WA0024.jpg" alt="Portrait de Damien Côme Odayefumi Odah" width="2560" height="1706" fetchpriority="high" decoding="async">
+            <img src="assets/images/profil.jpg" alt="Portrait de Damien Côme Odayefumi Odah" width="2560" height="1706" fetchpriority="high" decoding="async">
           </div>
-          <p class="trait-line"><span aria-hidden="true">01</span> Curieux, rigoureux, polyvalent</p>
-        </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="mono-label">LOCALISATION</span>
+              <strong>Kénitra, Maroc</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="mono-label">DOMAINE</span>
+              <strong>Mécatronique</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="mono-label">OUTILS CLÉS</span>
+              <strong>MATLAB · CATIA · Arduino</strong>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
+    <!-- SECTION 01 : À PROPOS (BENTO) -->
     <section class="section" id="apropos" aria-labelledby="about-title">
       <div class="container">
         <header class="section-heading reveal">
           <p class="section-index">01 / À propos</p>
           <h2 id="about-title">Comprendre, concevoir, valider.</h2>
         </header>
-        <div class="about-grid">
-          <p class="about-lead reveal">La mécatronique me plaît pour sa démarche complète.</p>
-          <div class="about-copy reveal">
+
+        <div class="bento-about">
+          <article class="bento-card bento-main reveal">
+            <p class="about-lead">La mécatronique me plaît pour sa démarche complète : partir d’un besoin physique, le modéliser et le prouver par l’expérience.</p>
             <p>Je suis élève-ingénieur en génie mécatronique à l’École Nationale des Sciences Appliquées de Kénitra. Mon parcours mêle mécanique, électronique, automatique et informatique.</p>
-            <p>J’aime comprendre le fonctionnement d’un système, le modéliser, le simuler, puis le construire et le tester. Rigoureux et curieux, je cherche à relier la théorie à la pratique : vérifier les calculs, confronter les résultats et valider par l’expérience.</p>
+            <p>Rigoureux et curieux, je cherche à relier la théorie à la pratique : vérifier les calculs, simuler le comportement d’un système, puis le prototyper et le mesurer.</p>
             <ul class="interest-list" aria-label="Domaines d’intérêt">
               <li>Conception mécanique</li>
-              <li>Simulation</li>
-              <li>Prototypage</li>
-              <li>Essais</li>
+              <li>Simulation numérique</li>
+              <li>Prototypage embarqué</li>
+              <li>Essais &amp; mesures</li>
             </ul>
+          </article>
+
+          <div class="bento-stack">
+            <article class="bento-card reveal">
+              <span class="mono-label">FORMATION ACTUELLE</span>
+              <h3>Cycle Ingénieur · ENSA Kénitra</h3>
+              <p>1<sup>re</sup> année en génie mécatronique (2026 — présent), après un DEUST Sciences et Techniques à Tanger (Mention Bien).</p>
+            </article>
+            <article class="bento-card reveal">
+              <span class="mono-label">OBJECTIF STAGE</span>
+              <h3>Stage technique · Août 2027</h3>
+              <p>Recherche d’opportunités en conception mécanique, simulation numérique ou essais et validation de systèmes.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section projects-section" id="projets" aria-labelledby="projects-title">
+    <!-- SECTION 02 : APERÇU DES PROJETS (CONNECTÉ À data/projects.json & projets.html) -->
+    <section class="section section-alt" id="projets" aria-labelledby="projects-title">
       <div class="container">
         <header class="section-heading section-heading-row reveal">
           <div>
             <p class="section-index">02 / Réalisations</p>
             <h2 id="projects-title">Projets sélectionnés.</h2>
           </div>
-          <p class="heading-note">Modélisation, simulation et prototypage.</p>
+          <a class="inline-link" href="projets.html">Ouvrir le catalogue complet</a>
         </header>
 
-        <div class="project-grid">
-          <article class="project-card reveal">
+        <div class="filter-bar reveal" role="toolbar" aria-label="Filtrer les projets">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Tous</button>
+          <button class="filter-btn" type="button" data-filter="academique" aria-pressed="false">Académique</button>
+          <button class="filter-btn" type="button" data-filter="personnel" aria-pressed="false">Personnel</button>
+          <button class="filter-btn" type="button" data-filter="en-cours" aria-pressed="false">En cours</button>
+          <span class="filter-count" id="projects-count" aria-live="polite">6 projets</span>
+        </div>
+
+        <!-- Les cartes ci-dessous sont synchronisées avec data/projects.json en ligne, et servent de secours hors-ligne. -->
+        <!-- TODO: pour ajouter un projet ou renseigner un lien GitHub, modifiez simplement data/projects.json. -->
+        <div class="project-grid" id="project-grid">
+          <article class="project-card reveal" data-project-id="01" data-category="academique" data-status="termine">
             <div class="card-meta"><span>01</span><span class="category">Académique</span></div>
             <h3>Étude du transfert thermique sous MATLAB</h3>
-            <p>Modélisation dynamique de l’échauffement et du refroidissement d’un moteur électrique.</p>
+            <p>Modélisation dynamique de l’échauffement et du refroidissement d’un moteur électrique sous MATLAB.</p>
             <ul class="tag-list" aria-label="Technologies utilisées"><li>MATLAB</li><li>Transfert thermique</li><li>Simulation</li></ul>
-            <a class="project-link" href="https://github.com/DamienOdah/DamienOdah.github.io/tree/main/docs" target="_blank" rel="noopener noreferrer" aria-label="Consulter les documents de l’étude thermique sous MATLAB sur GitHub">Voir sur GitHub</a>
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="01">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project-id="02" data-category="academique" data-status="en-cours">
             <div class="card-meta"><span>02</span><span class="category">Académique · En cours</span></div>
             <h3>Étude thermique d’un moteur asynchrone triphasé</h3>
-            <p>Étude thermique en cours d’un moteur asynchrone triphasé, avec modélisation à plusieurs nœuds.</p>
-            <ul class="tag-list" aria-label="Technologies utilisées"><li>Moteurs électriques</li><li>Thermique</li></ul>
-            <a class="project-link" href="https://github.com/DamienOdah/DamienOdah.github.io/tree/main/docs" target="_blank" rel="noopener noreferrer" aria-label="Consulter les documents du moteur asynchrone sur GitHub">Voir sur GitHub</a>
+            <p>Étude en cours du comportement thermique d’un moteur asynchrone triphasé avec modélisation à plusieurs nœuds.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>Machines électriques</li><li>Thermique</li><li>Modélisation</li></ul>
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="02">Détails techniques</button>
+              <span class="project-status-note">En cours</span>
+            </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project-id="03" data-category="personnel" data-status="termine">
             <div class="card-meta"><span>03</span><span class="category category-personal">Personnel</span></div>
             <h3>Robot suiveur de ligne</h3>
             <p>Conception d’un robot autonome avec Arduino Uno, driver L298N et capteurs infrarouges pour le suivi de ligne et la commande des moteurs.</p>
             <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino Uno</li><li>L298N</li><li>Capteurs IR</li></ul>
-            <!-- TODO: ajouter le lien GitHub du robot suiveur de ligne quand le dépôt existe (modèle : <a class="project-link" href="URL" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>). -->
+            <!-- TODO: ajouter le lien GitHub du robot suiveur de ligne quand le dépôt existe. -->
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="03">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project-id="04" data-category="personnel" data-status="termine">
             <div class="card-meta"><span>04</span><span class="category category-personal">Personnel</span></div>
             <h3>Station météo Arduino</h3>
-            <p>Prototype de station météo basé sur Arduino.</p>
-            <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino</li></ul>
+            <p>Prototype de station météo basé sur Arduino pour l’acquisition de mesures environnementales.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino</li><li>Acquisition</li><li>Capteurs</li></ul>
             <!-- TODO: préciser les capteurs utilisés et ajouter le lien GitHub de la station météo. -->
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="04">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project-id="05" data-category="personnel" data-status="termine">
             <div class="card-meta"><span>05</span><span class="category category-personal">Personnel</span></div>
             <h3>Garage automatisé à servomoteur</h3>
-            <p>Maquette dont l’ouverture est pilotée par un servomoteur commandé par Arduino.</p>
+            <p>Maquette de garage automatisé dont l’ouverture est commandée par un servomoteur piloté par Arduino.</p>
             <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino</li><li>Servomoteur</li><li>Prototypage</li></ul>
             <!-- TODO: ajouter le lien GitHub du garage automatisé quand il est disponible. -->
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="05">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-project-id="06" data-category="academique" data-status="termine">
             <div class="card-meta"><span>06</span><span class="category">Académique</span></div>
             <h3>Travaux pratiques d’électronique analogique</h3>
             <p>Étude d’amplificateurs à transistor : émetteur commun, collecteur commun et JFET à source commune. Calcul du point de polarisation, mesures à l’oscilloscope et analyse du gain.</p>
-            <ul class="tag-list" aria-label="Notions et instruments"><li>Électronique</li><li>Oscilloscope</li><li>Mesures</li></ul>
-            <a class="project-link" href="https://github.com/DamienOdah/DamienOdah.github.io/blob/main/docs/Rapport_JFET.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le rapport JFET sur GitHub">Voir sur GitHub</a>
+            <ul class="tag-list" aria-label="Notions et instruments"><li>Électronique</li><li>Oscilloscope</li><li>Mesures</li><li>JFET</li></ul>
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="06">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-cta reveal">
+          <a class="button button-secondary" href="projets.html">Voir la page Projets &amp; recherche avancée <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 : GITHUB EN DIRECT -->
+    <section class="section" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <header class="section-heading section-heading-row reveal">
+          <div>
+            <p class="section-index">03 / GitHub en direct</p>
+            <h2 id="github-title">Activité &amp; dépôts publics.</h2>
+          </div>
+          <a class="inline-link" href="https://github.com/DamienOdah?tab=repositories" target="_blank" rel="noopener noreferrer">Profil GitHub @DamienOdah</a>
+        </header>
+
+        <div class="github-profile-banner reveal" id="github-profile-banner">
+          <div>
+            <span class="mono-label">SYNCHRONISATION GITHUB API</span>
+            <h3>Dépôts prêts à accueillir mes prochains projets</h3>
+            <p>Chaque nouveau dépôt public créé sur <strong>github.com/DamienOdah</strong> s’affiche automatiquement ici.</p>
+          </div>
+          <div class="github-stats" id="github-stats">
+            <div class="stat-pill"><span class="mono-label">UTILISATEUR</span><strong>@DamienOdah</strong></div>
+            <div class="stat-pill"><span class="mono-label">SITE</span><strong>DamienOdah.github.io</strong></div>
+          </div>
+        </div>
+
+        <div class="github-grid" id="github-repos" aria-live="polite">
+          <article class="repo-card repo-fallback">
+            <div class="repo-meta">
+              <span class="repo-lang"><span class="lang-dot" aria-hidden="true"></span>HTML / CSS / JS</span>
+              <span class="repo-badge">Portfolio</span>
+            </div>
+            <h3>DamienOdah.github.io</h3>
+            <p>Code source de ce portfolio personnel, conçu avec une architecture modulaire multi-pages pour GitHub Pages.</p>
+            <a class="project-link" href="https://github.com/DamienOdah/DamienOdah.github.io" target="_blank" rel="noopener noreferrer">Ouvrir le dépôt</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="parcours" aria-labelledby="journey-title">
+    <!-- SECTION 04 : PARCOURS & NOTES -->
+    <section class="section section-alt" id="parcours" aria-labelledby="journey-title">
       <div class="container journey-layout">
         <div>
           <header class="section-heading reveal">
-            <p class="section-index">03 / Parcours</p>
+            <p class="section-index">04 / Parcours</p>
             <h2 id="journey-title">Formation &amp; apprentissage.</h2>
           </header>
           <div class="timeline">
             <article class="timeline-item reveal">
               <p class="timeline-date">2026 — présent</p>
-              <div><h3>1ère année du cycle ingénieur</h3><p>Génie mécatronique · ENSA Kénitra, Maroc</p></div>
+              <div><h3>1<sup>re</sup> année du cycle ingénieur</h3><p>Génie mécatronique · ENSA Kénitra, Maroc</p></div>
             </article>
             <article class="timeline-item reveal">
               <p class="timeline-date">2024 — 2026</p>
@@ -215,50 +346,101 @@
       </div>
     </section>
 
-    <section class="section skills-section" id="competences" aria-labelledby="skills-title">
+    <!-- SECTION 05 : COMPÉTENCES -->
+    <section class="section" id="competences" aria-labelledby="skills-title">
       <div class="container">
         <header class="section-heading reveal">
-          <p class="section-index">04 / Savoir-faire</p>
+          <p class="section-index">05 / Savoir-faire</p>
           <h2 id="skills-title">Compétences techniques.</h2>
         </header>
         <div class="skills-grid">
-          <article class="skill-card reveal"><h3>Logiciels &amp; outils</h3><ul class="skill-tags"><li>MATLAB / Simulink</li><li>CATIA V5</li><li>Arduino</li><li>Code::Blocks</li><li>Visual Studio</li></ul></article>
-          <article class="skill-card reveal"><h3>Programmation</h3><ul class="skill-tags"><li>Python</li><li>C++</li></ul></article>
-          <article class="skill-card reveal"><h3>Domaines techniques</h3><ul class="skill-tags"><li>Électronique analogique &amp; filtres</li><li>Diagrammes de Bode</li><li>Mécanique des fluides</li><li>Transfert thermique</li><li>Ondes &amp; antennes</li><li>Probabilités &amp; statistiques</li><li>Conception mécanique &amp; CAO</li><li>Prototypage &amp; systèmes embarqués</li></ul></article>
+          <article class="skill-card reveal">
+            <span class="mono-label">INGÉNIERIE &amp; CAO</span>
+            <h3>Logiciels &amp; outils</h3>
+            <ul class="skill-tags">
+              <li>MATLAB / Simulink</li>
+              <li>CATIA V5</li>
+              <li>Arduino</li>
+              <li>Git / GitHub</li>
+              <li>Code::Blocks</li>
+              <li>Visual Studio</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <span class="mono-label">CODE &amp; WEB</span>
+            <h3>Programmation</h3>
+            <ul class="skill-tags">
+              <li>Python</li>
+              <li>C++</li>
+              <li>HTML5 / CSS3</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <span class="mono-label">FONDAMENTAUX</span>
+            <h3>Domaines techniques</h3>
+            <ul class="skill-tags">
+              <li>Électronique analogique &amp; filtres</li>
+              <li>Diagrammes de Bode</li>
+              <li>Mécanique des fluides</li>
+              <li>Transfert thermique</li>
+              <li>Ondes &amp; antennes</li>
+              <li>Probabilités &amp; statistiques</li>
+              <li>Conception mécanique &amp; CAO</li>
+              <li>Prototypage &amp; systèmes embarqués</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="certifications" aria-labelledby="certifications-title">
+    <!-- SECTION 06 : CERTIFICATIONS -->
+    <section class="section section-alt" id="certifications" aria-labelledby="certifications-title">
       <div class="container certification-layout reveal">
         <header class="section-heading">
-          <p class="section-index">05 / Certifications</p>
+          <p class="section-index">06 / Certifications</p>
           <h2 id="certifications-title">Apprendre et pratiquer.</h2>
         </header>
         <div class="certification-list">
-          <article><time datetime="2025-10-18">18/10/2025</time><h3>Certification Arduino</h3></article>
-          <article><h3>Certificat de robotique</h3><!-- TODO: ajouter l'organisme et la date du certificat de robotique. --></article>
+          <article>
+            <time datetime="2025-10-18">18/10/2025</time>
+            <div>
+              <h3>Certification Arduino</h3>
+              <p>Conception, câblage et programmation de systèmes embarqués.</p>
+            </div>
+          </article>
+          <article>
+            <time>À préciser</time>
+            <div>
+              <h3>Certificat de robotique</h3>
+              <!-- TODO: ajouter l'organisme et la date du certificat de robotique. -->
+              <p>Organisme et date à compléter prochainement.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
+    <!-- SECTION 07 : CONTACT -->
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout reveal">
         <div class="contact-intro">
-          <p class="section-index">06 / Contact</p>
+          <p class="section-index">07 / Contact</p>
           <h2 id="contact-title">Une idée, une question, un projet ? Parlons-en.</h2>
           <p class="contact-text">Le moyen le plus simple de me joindre est l’email. Vous pouvez aussi me retrouver sur LinkedIn et GitHub.</p>
           <div class="contact-actions">
-            <a class="button button-primary" href="mailto:damienodah0@gmail.com?subject=Prise%20de%20contact%20depuis%20votre%20portfolio">M’écrire</a>
-            <a class="button button-secondary" href="docs/CV_Damien_Odah.pdf" download="CV_Damien_Odah.pdf">Télécharger le CV</a>
+            <a class="button button-primary" href="mailto:damienodah0@gmail.com?subject=Prise%20de%20contact%20depuis%20votre%20portfolio">M’écrire <span aria-hidden="true">↗</span></a>
+            <button class="button button-secondary" type="button" id="copy-email" data-email="damienodah0@gmail.com">Copier l’email</button>
+            <a class="button button-secondary" href="assets/docs/CV_Damien_Odah.pdf" download="CV_Damien_Odah.pdf">Télécharger le CV <span aria-hidden="true">↓</span></a>
           </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
         </div>
         <ul class="contact-list" aria-label="Coordonnées">
           <li><a class="contact-item" href="mailto:damienodah0@gmail.com"><span class="contact-label">Email</span><span class="contact-value">damienodah0@gmail.com</span></a></li>
           <li><a class="contact-item" href="https://www.linkedin.com/in/odayefumi-c%C3%B4me-damien-odah-924a4a333" target="_blank" rel="noopener noreferrer"><span class="contact-label">LinkedIn</span><span class="contact-value">Odayefumi Côme Damien Odah ↗</span></a></li>
           <li><a class="contact-item" href="https://github.com/DamienOdah" target="_blank" rel="noopener noreferrer"><span class="contact-label">GitHub</span><span class="contact-value">github.com/DamienOdah ↗</span></a></li>
           <li><div class="contact-item"><span class="contact-label">Localisation</span><span class="contact-value">Kénitra, Maroc</span></div></li>
-          <!-- TODO (optionnel) : pour afficher ton téléphone, ajoute ici une ligne :
+          <!-- TODO (optionnel) : pour afficher ton téléphone, décommente la ligne ci-dessous :
           <li><a class="contact-item" href="tel:+212XXXXXXXXX"><span class="contact-label">Téléphone</span><span class="contact-value">+212 X XX XX XX XX</span></a></li> -->
         </ul>
       </div>
@@ -268,15 +450,36 @@
   <footer class="site-footer">
     <div class="container footer-layout">
       <a class="brand footer-brand" href="#accueil" aria-label="Retour en haut">DO<span>.</span></a>
-      <p>© 2026 Damien Odah</p>
+      <p>© 2026 Damien Odah · Hébergé sur GitHub Pages</p>
       <ul class="social-links" aria-label="Liens de contact">
+        <li><a href="projets.html">Projets</a></li>
         <li><a href="https://www.linkedin.com/in/odayefumi-c%C3%B4me-damien-odah-924a4a333" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/DamienOdah" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="mailto:damienodah0@gmail.com" aria-label="Envoyer un email">damienodah0@gmail.com</a></li>
+        <li><a href="mailto:damienodah0@gmail.com" aria-label="Envoyer un email">Email</a></li>
       </ul>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- MODALE DÉTAIL PROJET (partagée avec projets.html) -->
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <span class="mono-label" id="modal-meta">01 · ACADÉMIQUE</span>
+        <button class="modal-close" type="button" id="modal-close" aria-label="Fermer la fenêtre">✕</button>
+      </div>
+      <h3 id="modal-title">Titre du projet</h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-block">
+        <span class="mono-label">APPROCHE TECHNIQUE</span>
+        <p id="modal-details"></p>
+      </div>
+      <ul class="tag-list" id="modal-tags" aria-label="Technologies"></ul>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </dialog>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Revenir en haut de la page" hidden>↑</button>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

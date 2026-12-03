@@ -1,0 +1,91 @@
+{
+  "_comment": "Source de donnees centrale du portfolio. Ajoutez vos prochains projets dans le tableau 'projects' et renseignez 'repoUrl' des que le depot GitHub est cree.",
+  "githubUsername": "DamienOdah",
+  "updatedAt": "2026-12-03",
+  "projects": [
+    {
+      "id": "01",
+      "title": "Étude du transfert thermique sous MATLAB",
+      "category": "academique",
+      "categoryLabel": "Académique",
+      "status": "termine",
+      "statusLabel": "Terminé",
+      "year": "2026",
+      "summary": "Modélisation dynamique de l’échauffement et du refroidissement d’un moteur électrique sous MATLAB.",
+      "details": "Formulation du bilan thermique, résolution numérique des équations différentielles de température et analyse des courbes de réponse thermique en régime transitoire et permanent.",
+      "tags": ["MATLAB", "Transfert thermique", "Simulation"],
+      "repoUrl": null,
+      "todo": "Ajouter le lien GitHub du dépôt MATLAB dès qu'il est publié."
+    },
+    {
+      "id": "02",
+      "title": "Étude thermique d’un moteur asynchrone triphasé",
+      "category": "academique",
+      "categoryLabel": "Académique · En cours",
+      "status": "en-cours",
+      "statusLabel": "En cours",
+      "year": "2026",
+      "summary": "Étude en cours du comportement thermique d’un moteur asynchrone triphasé avec modélisation à plusieurs nœuds.",
+      "details": "Modélisation nodale des pertes joules, fer et mécaniques au sein du stator et du rotor afin d'estimer l'échauffement des enroulements selon la charge.",
+      "tags": ["Machines électriques", "Thermique", "Modélisation"],
+      "repoUrl": null,
+      "todo": "Ajouter le lien GitHub dès que les scripts et résultats de l'étude sont prêts."
+    },
+    {
+      "id": "03",
+      "title": "Robot suiveur de ligne",
+      "category": "personnel",
+      "categoryLabel": "Personnel",
+      "status": "termine",
+      "statusLabel": "Prototype",
+      "year": "2025",
+      "summary": "Conception d’un robot autonome avec Arduino Uno, driver L298N et capteurs infrarouges pour le suivi de ligne et la commande des moteurs.",
+      "details": "Architecture matérielle autour d'un microcontrôleur Arduino Uno, pont en H L298N pour le pilotage différentiel des moteurs DC et lecture de capteurs IR pour la correction de trajectoire.",
+      "tags": ["Arduino Uno", "L298N", "Capteurs IR"],
+      "repoUrl": null,
+      "todo": "Ajouter le lien GitHub du robot suiveur de ligne quand le dépôt existe."
+    },
+    {
+      "id": "04",
+      "title": "Station météo Arduino",
+      "category": "personnel",
+      "categoryLabel": "Personnel",
+      "status": "termine",
+      "statusLabel": "Prototype",
+      "year": "2025",
+      "summary": "Prototype de station météo basé sur Arduino pour l’acquisition de mesures environnementales.",
+      "details": "Système embarqué d'acquisition de grandeurs physiques (références exactes des capteurs à préciser) avec traitement et affichage en temps réel.",
+      "tags": ["Arduino", "Acquisition", "Capteurs"],
+      "repoUrl": null,
+      "todo": "Préciser les références des capteurs utilisés et ajouter le lien GitHub."
+    },
+    {
+      "id": "05",
+      "title": "Garage automatisé à servomoteur",
+      "category": "personnel",
+      "categoryLabel": "Personnel",
+      "status": "termine",
+      "statusLabel": "Maquette",
+      "year": "2025",
+      "summary": "Maquette de garage automatisé dont l’ouverture est commandée par un servomoteur piloté par Arduino.",
+      "details": "Pilotage PWM d'un servomoteur par carte Arduino pour automatiser la cinématique d'ouverture et de fermeture de la porte de maquette.",
+      "tags": ["Arduino", "Servomoteur", "Prototypage"],
+      "repoUrl": null,
+      "todo": "Ajouter le lien GitHub du garage automatisé quand il est disponible."
+    },
+    {
+      "id": "06",
+      "title": "Travaux pratiques d’électronique analogique",
+      "category": "academique",
+      "categoryLabel": "Académique",
+      "status": "termine",
+      "statusLabel": "Validé",
+      "year": "2026",
+      "summary": "Étude d’amplificateurs à transistor : émetteur commun, collecteur commun et JFET à source commune. Calcul du point de polarisation, mesures à l’oscilloscope et analyse du gain.",
+      "details": "Dimensionnement du réseau de polarisation, relevés expérimentaux à l'oscilloscope, mesure du gain en tension, bande passante et comparaison théorie / pratique.",
+      "tags": ["Électronique", "Oscilloscope", "Mesures", "JFET"],
+      "repoUrl": null,
+      "todo": "Ajouter le lien GitHub dès que le compte-rendu final est déposé."
+    }
+  ]
+}

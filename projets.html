@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>Projets &amp; Dépôts GitHub — Damien Odah</title>
+  <meta name="description" content="Catalogue complet des projets académiques, prototypes personnels et dépôts GitHub de Damien Odah, élève-ingénieur en génie mécatronique.">
+  <meta name="theme-color" content="#0a0f1c">
+  <link rel="canonical" href="https://damienodah.github.io/projets.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%230a0f1c'%3EDO%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html" aria-label="Damien Odah, accueil">DO<span>.</span></a>
+
+      <nav class="main-nav" id="navigation" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#apropos">À propos</a>
+        <a class="active" href="projets.html" aria-current="page">Projets</a>
+        <a href="#github-catalogue">GitHub</a>
+        <a href="index.html#parcours">Parcours</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Activer le thème clair" aria-pressed="false" title="Changer de thème">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container page-hero-inner reveal">
+        <p class="section-index">Catalogue technique · Projets &amp; GitHub</p>
+        <h1>Projets mécatroniques &amp; <span class="gradient-text">dépôts ouverts.</span></h1>
+        <p class="hero-lead">Retrouve ici l’ensemble de mes projets académiques, prototypes embarqués et dépôts GitHub publics. Chaque projet est structuré dans <code>data/projects.json</code> pour faciliter les ajouts et futures automatisations.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="catalogue-title">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-index">01 / Index des projets</p>
+          <h2 id="catalogue-title">Explorer &amp; filtrer.</h2>
+        </header>
+
+        <div class="search-filter-row reveal">
+          <label class="search-field" for="project-search">
+            <span class="sr-only">Rechercher un projet ou une technologie</span>
+            <input type="search" id="project-search" placeholder="Rechercher (MATLAB, Arduino, Thermique, JFET...)" autocomplete="off">
+          </label>
+
+          <div class="filter-bar" role="toolbar" aria-label="Filtrer les projets">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Tous</button>
+            <button class="filter-btn" type="button" data-filter="academique" aria-pressed="false">Académique</button>
+            <button class="filter-btn" type="button" data-filter="personnel" aria-pressed="false">Personnel</button>
+            <button class="filter-btn" type="button" data-filter="en-cours" aria-pressed="false">En cours</button>
+            <span class="filter-count" id="projects-count" aria-live="polite">6 projets</span>
+          </div>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card reveal" data-project-id="01" data-category="academique" data-status="termine">
+            <div class="card-meta"><span>01</span><span class="category">Académique</span></div>
+            <h3>Étude du transfert thermique sous MATLAB</h3>
+            <p>Modélisation dynamique de l’échauffement et du refroidissement d’un moteur électrique sous MATLAB.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>MATLAB</li><li>Transfert thermique</li><li>Simulation</li></ul>
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="01">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project-id="02" data-category="academique" data-status="en-cours">
+            <div class="card-meta"><span>02</span><span class="category">Académique · En cours</span></div>
+            <h3>Étude thermique d’un moteur asynchrone triphasé</h3>
+            <p>Étude en cours du comportement thermique d’un moteur asynchrone triphasé avec modélisation à plusieurs nœuds.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>Machines électriques</li><li>Thermique</li><li>Modélisation</li></ul>
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="02">Détails techniques</button>
+              <span class="project-status-note">En cours</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project-id="03" data-category="personnel" data-status="termine">
+            <div class="card-meta"><span>03</span><span class="category category-personal">Personnel</span></div>
+            <h3>Robot suiveur de ligne</h3>
+            <p>Conception d’un robot autonome avec Arduino Uno, driver L298N et capteurs infrarouges pour le suivi de ligne et la commande des moteurs.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino Uno</li><li>L298N</li><li>Capteurs IR</li></ul>
+            <!-- TODO: ajouter le lien GitHub du robot suiveur de ligne quand le dépôt existe. -->
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="03">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project-id="04" data-category="personnel" data-status="termine">
+            <div class="card-meta"><span>04</span><span class="category category-personal">Personnel</span></div>
+            <h3>Station météo Arduino</h3>
+            <p>Prototype de station météo basé sur Arduino pour l’acquisition de mesures environnementales.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino</li><li>Acquisition</li><li>Capteurs</li></ul>
+            <!-- TODO: préciser les capteurs utilisés et ajouter le lien GitHub de la station météo. -->
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="04">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project-id="05" data-category="personnel" data-status="termine">
+            <div class="card-meta"><span>05</span><span class="category category-personal">Personnel</span></div>
+            <h3>Garage automatisé à servomoteur</h3>
+            <p>Maquette de garage automatisé dont l’ouverture est commandée par un servomoteur piloté par Arduino.</p>
+            <ul class="tag-list" aria-label="Technologies utilisées"><li>Arduino</li><li>Servomoteur</li><li>Prototypage</li></ul>
+            <!-- TODO: ajouter le lien GitHub du garage automatisé quand il est disponible. -->
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="05">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-project-id="06" data-category="academique" data-status="termine">
+            <div class="card-meta"><span>06</span><span class="category">Académique</span></div>
+            <h3>Travaux pratiques d’électronique analogique</h3>
+            <p>Étude d’amplificateurs à transistor : émetteur commun, collecteur commun et JFET à source commune. Calcul du point de polarisation, mesures à l’oscilloscope et analyse du gain.</p>
+            <ul class="tag-list" aria-label="Notions et instruments"><li>Électronique</li><li>Oscilloscope</li><li>Mesures</li><li>JFET</li></ul>
+            <div class="card-actions">
+              <button class="card-detail-btn" type="button" data-open-project="06">Détails techniques</button>
+              <span class="project-status-note">Dépôt à venir</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-state" id="projects-empty" hidden>Aucun projet ne correspond à ta recherche actuelle.</p>
+      </div>
+    </section>
+
+    <section class="section" id="github-catalogue" aria-labelledby="github-cat-title">
+      <div class="container">
+        <header class="section-heading section-heading-row reveal">
+          <div>
+            <p class="section-index">02 / Synchronisation GitHub</p>
+            <h2 id="github-cat-title">Dépôts publics en direct.</h2>
+          </div>
+          <a class="inline-link" href="https://github.com/DamienOdah?tab=repositories" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>
+        </header>
+
+        <div class="github-grid" id="github-repos" aria-live="polite">
+          <article class="repo-card repo-fallback">
+            <div class="repo-meta">
+              <span class="repo-lang"><span class="lang-dot" aria-hidden="true"></span>HTML / CSS / JS</span>
+              <span class="repo-badge">Portfolio</span>
+            </div>
+            <h3>DamienOdah.github.io</h3>
+            <p>Code source de ce portfolio personnel, structuré avec une architecture multi-pages prête pour GitHub Pages.</p>
+            <a class="project-link" href="https://github.com/DamienOdah/DamienOdah.github.io" target="_blank" rel="noopener noreferrer">Ouvrir le dépôt</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="workflow-card reveal">
+          <div>
+            <p class="section-index">03 / Évolutivité &amp; Automatisation</p>
+            <h2 id="workflow-title">Ajouter un futur projet en 30 secondes.</h2>
+            <p>Lorsque tu réalises un nouveau projet et le publies sur GitHub, le dépôt apparaît automatiquement dans la section GitHub ci-dessus. Pour l’ajouter aussi à l’index détaillé avec ses tags et son approche technique, il suffit d’ajouter un bloc dans <code>data/projects.json</code>.</p>
+          </div>
+          <a class="button button-primary" href="index.html#contact">Retour à l’accueil</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <a class="brand footer-brand" href="index.html" aria-label="Damien Odah, accueil">DO<span>.</span></a>
+      <p>© 2026 Damien Odah · Hébergé sur GitHub Pages</p>
+      <ul class="social-links" aria-label="Liens de contact">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="https://www.linkedin.com/in/odayefumi-c%C3%B4me-damien-odah-924a4a333" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/DamienOdah" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:damienodah0@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <span class="mono-label" id="modal-meta">01 · ACADÉMIQUE</span>
+        <button class="modal-close" type="button" id="modal-close" aria-label="Fermer la fenêtre">✕</button>
+      </div>
+      <h3 id="modal-title">Titre du projet</h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-block">
+        <span class="mono-label">APPROCHE TECHNIQUE</span>
+        <p id="modal-details"></p>
+      </div>
+      <ul class="tag-list" id="modal-tags" aria-label="Technologies"></ul>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </dialog>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Revenir en haut de la page" hidden>↑</button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
